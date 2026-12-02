@@ -372,7 +372,7 @@ svg.pl{width:1.15em;height:1.15em;display:block}
 
 <div class="wrap">
 <div class="topbar"><div class="brand"><b>Sound</b><span>Soothed</span></div>
-<span class="savegrp"><button type="button" class="pdfbtn" id="saveBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Save a copy</button></span></div>
+</div>
 <h1 class="t">I tried every page. Here is what I noticed.</h1>
 <p style="margin:0"><b>Keep these. They already work:</b></p>
 <ul class="good">
@@ -906,12 +906,6 @@ function vol(k){$$('[data-vol]').forEach(b=>b.classList.toggle('on',b.dataset.vo
 (function(){let prev=null;
  addEventListener('beforeprint',()=>{prev=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme','light')});
  addEventListener('afterprint',()=>{prev===null?document.documentElement.removeAttribute('data-theme'):document.documentElement.setAttribute('data-theme',prev)});
- $('#saveBtn').onclick=async()=>{const b=$('#saveBtn');b.disabled=true;
-  try{const dl=await claude.use('downloads');if(!dl)throw new Error('none');
-   const r=await fetch('SoundSoothed-Feedback.html');if(!r.ok)throw new Error('missing');
-   await dl.save({filename:'SoundSoothed-Feedback.html',data:await r.blob()});snack('Saved. Open it any time, no internet needed.')}
-  catch(e){if(!e||e.code!=='declined')snack('Could not save here. Try Cmd+S (Ctrl+S on Windows) to save this page.')}
-  b.disabled=false};
 })();
 /* 11 first run */
 $$('[data-step]').forEach(b=>b.onclick=()=>{b.classList.toggle('done');const n=$$('[data-step].done').length;$('#frBar').style.width=(n/3*100)+'%';$('#frN').textContent=n===3?'All set. Your first client is listening.':n+' of 3 done'});
